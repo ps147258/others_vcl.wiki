@@ -20,18 +20,18 @@ implementation
 //
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-	// EX: 1. Assign owner on creating.
-	// Don't need destroy, this auto destroy when owner to destroy.
-	// When set OnDrop event, TDropFiles.Enabled auto set to true.
+  // EX: 1. Assign owner on creating.
+  // Don't need destroy, this auto destroy when owner to destroy.
+  // When set OnDrop event, TDropFiles.Enabled auto set to true.
   DropFiles := TDropFiles.Create(Self, OnDrop); // Drop on the TForm.
 	
-	// EX: [2.] Assign owner after created.
-	DropFiles := TDropFiles.Create(nil, OnDrop); // Drop on the TForm.
-	DropFiles.WinControl := Self;
+  // EX: [2.] Assign owner after created.
+  DropFiles := TDropFiles.Create(nil, OnDrop); // Drop on the TForm.
+  DropFiles.WinControl := Self;
 end;
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
-	// EX: [2.] If assign owner after created, need free the TDropFiles.
+  // EX: [2.] If assign owner after created, need free the TDropFiles.
   DropFiles.Free;
 end;
 
@@ -40,11 +40,11 @@ end;
 //
 procedure TForm2.FormShow(Sender: TObject);
 begin
-	DropFiles.Accept; // Accept drag files.
+  DropFiles.Accept; // Accept drag files.
 end;
 procedure TForm2.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-	DropFiles.Disallow; // Disallow drag files.
+  DropFiles.Disallow; // Disallow drag files.
 end;
 
 //
@@ -53,8 +53,8 @@ end;
 procedure TForm1.OnDrop(Sender: TObject; WinControl: TWinControl);
 begin
   if Sender is TDropFiles then
-	begin
-	  // TDropFiles(Sender).Strings is TStrings of paths.
-	end;
+  begin
+    // TDropFiles(Sender).Strings is TStrings of paths.
+  end;
 end;
 </code></pre>
