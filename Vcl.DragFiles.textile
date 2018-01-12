@@ -1,0 +1,60 @@
+TDropFiles example.
+<pre><code>
+uses
+  ...
+  Vcl.DragFiles; // TDropFiles
+type
+  TForm1 = class(TForm)
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+  private
+    DropFiles: TDropFiles; // TDropFiles
+    procedure OnDrop(Sender: TObject; WinControl: TWinControl);
+  end;
+implementation
+...
+//
+// TDropFiles.Create
+//
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+	// EX: 1. Assign owner on creating.
+	// Don't need destroy, this auto destroy when owner to destroy.
+	// When set OnDrop event, TDropFiles.Enabled auto set to true.
+  DropFiles := TDropFiles.Create(Self, OnDrop); // Drop on the TForm.
+	
+	// EX: [2.] Assign owner after created.
+	DropFiles := TDropFiles.Create(nil, OnDrop); // Drop on the TForm.
+	DropFiles.WinControl := Self;
+end;
+procedure TForm1.FormDestroy(Sender: TObject);
+begin
+	// EX: [2.] If assign owner after created, need free the TDropFiles.
+  DropFiles.Free;
+end;
+
+//
+// Enabled or disabled drag files.
+//
+procedure TForm2.FormShow(Sender: TObject);
+begin
+	DropFiles.Accept; // Accept drag files.
+end;
+procedure TForm2.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+	DropFiles.Disallow; // Disallow drag files.
+end;
+
+//
+// Trigger event of drag-drop paths on the WinControl.
+//
+procedure TForm1.OnDrop(Sender: TObject; WinControl: TWinControl);
+begin
+  if Sender is TDropFiles then
+	begin
+	  // TDropFiles(Sender).Strings is TStrings of paths.
+	end;
+end;
+</code></pre>
