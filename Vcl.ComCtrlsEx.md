@@ -1,10 +1,9 @@
 Vcl.ComCtrlsEx
 
-***
 Example 1:
-<pre><code>
+```delphi
 uses
-  ...
+  // ...
   Vcl.ComCtrlsEx; // ListViewEdit
 type
   TForm1 = class(TForm)
@@ -14,18 +13,18 @@ type
     ListViewEdit: TListViewEdit; // ListViewEdit
   end;
 implementation
-...
+
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   ListViewEdit := TListViewEdit.Create(ListView1); // When the ListView1 destroys, it automatically destroys.
 end;
-</code></pre>
+```
 
 ***
 Example 2:
-<pre><code>
+```delphi
 uses
-  ...
+  // ...
   Vcl.ComCtrlsEx; // ListViewEdit
 type
   TForm1 = class(TForm)
@@ -36,7 +35,7 @@ type
     ListViewEdit: TListViewEdit; // ListViewEdit
   end;
 implementation
-...
+
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   ListViewEdit := TListViewEdit.Create(nil); // Here gives nil, need to be manually destroy later.
@@ -46,13 +45,13 @@ procedure TForm1.FormDestroy(Sender: TObject);
 begin
   ListViewEdit.Free; // Destroy.
 end;
-</code></pre>
+```
 
 ***
 Limits the areas that are allowed for editing:
-<pre><code>
+```delphi
 uses
-  ...
+  // ...
   Vcl.ComCtrlsEx; // ListViewEdit
 type
   TForm1 = class(TForm)
@@ -63,16 +62,17 @@ type
     procedure OnEditing(Sender: TObject; const FieldId: TFieldIndex; var AllowEdit: Boolean);
   end;
 implementation
-...
+
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   ListViewEdit := TListViewEdit.Create(ListView1);
   ListViewEdit.OnActive := OnEditing;
 end;
+
 procedure TForm1.OnEditing(Sender: TObject; const FieldId: TFieldIndex; var AllowEdit: Boolean);
 begin
   // Debar editing item.caption.
   if FieldId.Column = 0 then // Column 0 is item.caption.
     AllowEdit := False; // Declined to edit.
 end;
-</code></pre>
+```
