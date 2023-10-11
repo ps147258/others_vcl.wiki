@@ -1,7 +1,7 @@
 TDropFiles example.
-<pre><code>
+```delphi
 uses
-  ...
+  // ...
   Vcl.DragFiles; // TDropFiles
 type
   TForm1 = class(TForm)
@@ -14,7 +14,6 @@ type
     procedure OnDrop(Sender: TObject; WinControl: TWinControl);
   end;
 implementation
-...
 //
 // TDropFiles.Create
 //
@@ -57,4 +56,4 @@ begin
     // TDropFiles(Sender).Strings is TStrings of paths.
   end;
 end;
-</code></pre>
+```
