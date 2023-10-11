@@ -6,10 +6,9 @@ Vcl.Memo.LineNumbers
 Features:
 Simple and fast to use to draw the line number of Memo multi-line text on general control items.
 
-!https://i.imgur.com/TaRw7sm.png!
-
 Example:
-<pre><code>procedure TForm1.FormCreate(Sender: TObject);
+```delphi
+procedure TForm1.FormCreate(Sender: TObject);
 begin
   // 當設定參數 AOwner，將 Memo1 作為這個 TLineNumbers 的擁有者時，
   // 在 Memo1 執行 Destroy 時 TLineNumbers 的 Destroy 也會被引動。
@@ -24,4 +23,6 @@ begin
 
   // 當設定了 Owner，可以不必用一個變數來放置這個物件。
   // When the Owner is set, no need for a variable to keep this object.
-end;</code></pre>
+end;
+```
+![](https://i.imgur.com/TaRw7sm.png)
